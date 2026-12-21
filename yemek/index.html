@@ -72,25 +72,27 @@ nav button[aria-current=page]{color:var(--rim);border-top-color:var(--rim)}
 </div></nav>
 <script>
 "use strict";
-const KEY = "aksam-yemegi-1", TAGS = { hizli: "30 dakikadan kısa", etsiz: "Etsiz", disari: "Dışarıdan" };
+const KEY = "aksam-yemegi-1", TUR = { et: "Et", tavuk: "Tavuk", balik: "Balık", etsiz: "Etsiz" };
+const SUZ = { ...TUR, hizli: "30 dakikadan kısa" }, TAGS = { ...SUZ, aylik: "Ayda bir çıksın" };
 const ORNEK = `Mercimek çorbası, etsiz
 Kuru fasulye pilav
-Izgara köfte
+Izgara köfte, et
 Fırında tavuk
 Makarna, hızlı, etsiz
 Menemen, hızlı, etsiz
-Mantı
+Mantı, et
 Taze fasulye, etsiz
-Karnıyarık
+Karnıyarık, et
 Tavuk sote, hızlı
 Fırında balık
 Nohut yemeği, etsiz
 Ispanaklı yumurta, hızlı, etsiz
-Pide, dışarıdan
-Lahmacun, dışarıdan
-Döner, dışarıdan`;
+Dışarıdan söyleyelim`;
 let S = { yemek: [], gecmis: [], ara: 7 };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+// Eski "dışarıdan" etiketi kalktı: o yemekler artık ayda bir önerilir
+const goc = l => l.forEach(y => y.tag = [...new Set(y.tag.map(t => t === "disari" ? "aylik" : t))].filter(t => t in TAGS));
+goc(S.yemek);
 let suz = new Set(), uclu = [], gorulen = new Set(), acik = null, yeniTag = new Set(), dahaFazla = null, zaman = 0;
 
 const $ = s => document.querySelector(s);
@@ -103,6 +105,7 @@ const fark = g => Math.round((new Date(bugun() + "T12:00") - new Date(g + "T12:0
 const once = g => { const n = fark(g); return n <= 0 ? "bugün" : n === 1 ? "dün" : `${n} gün önce`; };
 const yemek = id => S.yemek.find(y => y.id === id);
 const son = id => S.gecmis.filter(g => g.id === id).map(g => g.gun).sort().pop();
+const uyar = y => { const t = [...suz].filter(k => k in TUR); return (!t.length || t.some(k => y.tag.includes(k))) && (!suz.has("hizli") || y.tag.includes("hizli")); };
 const kaydet = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("Kaydedilemedi: tarayıcı veri saklamaya izin vermiyor."); } };
 const etiket = y => y.tag.map(t => TAGS[t]).join(", ");
 
@@ -119,7 +122,7 @@ function degistir(mesaj, f) {
 }
 
 function sec3(yenile) {
-  const uygun = S.yemek.filter(y => [...suz].every(t => y.tag.includes(t)));
+  const uygun = S.yemek.filter(uyar);
   if (!yenile) gorulen.clear();
   const puan = y => { const s = son(y.id); return s ? fark(s) : 60; };
   const cek = (liste, n) => { // uzun süredir yenmeyenin şansı biraz daha yüksek
@@ -130,17 +133,26 @@ function sec3(yenile) {
       out.push(liste.splice(i, 1)[0]);
     } return out;
   };
-  const taze = uygun.filter(y => puan(y) >= S.ara);
+  // "Ayda bir" olan: 30 gün içinde ne yenmiş ne de başka bir akşam önerilmiş olmalı
+  const vakti = y => y.tag.includes("aylik") ? puan(y) >= 30 && (!y.goster || fark(y.goster) <= 0 || fark(y.goster) >= 30) : puan(y) >= S.ara;
+  const taze = uygun.filter(vakti);
   if (taze.every(y => gorulen.has(y.id))) gorulen.clear();
   let r = cek(taze.filter(y => !gorulen.has(y.id)), 3);
   if (r.length < 3) r = r.concat(cek(taze.filter(y => !r.includes(y)), 3 - r.length));
-  if (r.length < 3) r = r.concat(uygun.filter(y => !r.includes(y)).sort((a, b) => puan(b) - puan(a)).slice(0, 3 - r.length));
+  if (r.length < 3) r = r.concat(uygun.filter(y => !r.includes(y) && !y.tag.includes("aylik")).sort((a, b) => puan(b) - puan(a)).slice(0, 3 - r.length));
   r.forEach(y => gorulen.add(y.id)); uclu = r.map(y => y.id);
+  if (r.some(y => y.tag.includes("aylik"))) { r.forEach(y => { if (y.tag.includes("aylik")) y.goster = bugun(); }); kaydet(); }
 }
 function yedik(id) {
   degistir(`Bu akşam: ${yemek(id).ad}`, () => {
     S.gecmis = S.gecmis.filter(g => g.gun !== bugun()); S.gecmis.push({ id, ad: yemek(id).ad, gun: bugun() }); uclu = [];
   });
+}
+// Adından belli olanları kendisi işaretler
+function tahmin(ad, tag) {
+  const a = kucuk(ad);
+  if (!tag.some(t => t in TUR)) { if (/tavuk|piliç/.test(a)) tag.push("tavuk"); else if (/balık|balığ|hamsi|somon|levrek|çipura/.test(a)) tag.push("balik"); }
+  if (/^dışarıdan/.test(a) && !tag.includes("aylik")) tag.push("aylik");
 }
 function topluEkle(metin) {
   let n = 0;
@@ -150,11 +162,15 @@ function topluEkle(metin) {
     const k = ek.map(kucuk), tag = [];
     if (k.some(x => /^h[ıi]zl[ıi]/.test(x))) tag.push("hizli");
     if (k.some(x => x.startsWith("etsiz"))) tag.push("etsiz");
-    if (k.some(x => /^d[ıi][şs]ar/.test(x))) tag.push("disari");
+    if (k.some(x => /^(et|etli|kırmızı et)$/.test(x))) tag.push("et");
+    if (k.some(x => /^(tavuk|tavuklu)$/.test(x))) tag.push("tavuk");
+    if (k.some(x => /^bal[ıi]k/.test(x))) tag.push("balik");
+    if (k.some(x => /^(ayda bir|d[ıi][şs]ar)/.test(x))) tag.push("aylik");
+    tahmin(ad, tag);
     S.yemek.push({ id: Date.now().toString(36) + (n++) + Math.random().toString(36).slice(2, 6), ad, tag });
   } return n;
 }
-const cipler = (secili, isim) => `<div class="chips">${Object.entries(TAGS).map(([k, v]) => `<button type="button" class="chip" data-${isim}="${k}" aria-pressed="${secili.has(k)}">${v}</button>`).join("")}</div>`;
+const cipler = (secili, isim, hangi = TAGS) => `<div class="chips">${Object.entries(hangi).map(([k, v]) => `<button type="button" class="chip" data-${isim}="${k}" aria-pressed="${secili.has(k)}">${v}</button>`).join("")}</div>`;
 
 function cizAksam() {
   const p = $("#p-aksam"), b = S.gecmis.find(g => g.gun === bugun());
@@ -165,8 +181,8 @@ function cizAksam() {
   if (b) {
     p.innerHTML = `<h1>Bu akşam belli oldu</h1><div class="plate done"><b>${esc(b.ad)}</b><span>Afiyet olsun</span></div><button class="plain" data-a="vazgec">Vazgeçtik, yeniden seçelim</button>`; return;
   }
-  p.innerHTML = `<h1>Bu akşam ne yiyelim?</h1>${cipler(suz, "suz")}` + (uclu.length
-    ? `<div>${uclu.map(id => { const y = yemek(id), s = son(id); return `<button class="plate" data-yedik="${id}"><b>${esc(y.ad)}</b><span>${s ? "Son yediğiniz: " + once(s) : "Henüz kaydı yok"}${y.tag.length ? " · " + etiket(y) : ""}</span></button>`; }).join("")}</div>
+  p.innerHTML = `<h1>Bu akşam ne yiyelim?</h1>${cipler(suz, "suz", SUZ)}` + (uclu.length
+    ? `<div>${uclu.map(id => { const y = yemek(id), s = son(id); return `<button class="plate" data-yedik="${id}"><b>${esc(y.ad)}</b><span>${s ? "Son yediğiniz: " + once(s) : "Henüz kaydı yok"}${y.tag.some(t => t in SUZ) ? " · " + y.tag.filter(t => t in SUZ).map(t => SUZ[t]).join(", ") : ""}</span></button>`; }).join("")}</div>
        <p class="soft">Seçtiğinize dokunun.</p><button class="plain" data-a="baska">Başka seçenekler göster</button>`
     : `<button class="go" data-a="oner">Üç seçenek göster</button>`);
 }
@@ -178,8 +194,8 @@ function cizListe() {
     <ul>${L.map(y => acik === y.id
       ? `<li style="display:block"><form class="box" id="f-duz"><label for="duz">Yemeğin adı</label><input type="text" id="duz" value="${esc(y.ad)}">${cipler(new Set(y.tag), "duz")}<div class="row"><button class="go">Kaydet</button><button type="button" class="plain del" data-sil="${y.id}">Sil</button></div></form></li>`
       : `<li><button class="nm" data-ac="${y.id}">${esc(y.ad)}${y.tag.length ? `<small>${etiket(y)}</small>` : ""}</button><button class="mini" data-yedik="${y.id}">Bu akşam bu</button></li>`).join("")}</ul>
-    <h2>Topluca ekle</h2><p class="soft">Her satıra bir yemek yazın. İsterseniz virgülle hızlı, etsiz ya da dışarıdan ekleyin.</p>
-    <form id="f-toplu"><label for="toplu">Yemek listesi</label><textarea id="toplu" placeholder="Menemen, hızlı, etsiz&#10;Kuru fasulye&#10;Lahmacun, dışarıdan"></textarea><p></p><button class="plain">Hepsini ekle</button></form>`;
+    <h2>Topluca ekle</h2><p class="soft">Her satıra bir yemek yazın. İsterseniz virgülle et, tavuk, balık, etsiz, hızlı ya da ayda bir ekleyin.</p>
+    <form id="f-toplu"><label for="toplu">Yemek listesi</label><textarea id="toplu" placeholder="Menemen, hızlı, etsiz&#10;Izgara köfte, et&#10;Dışarıdan, ayda bir"></textarea><p></p><button class="plain">Hepsini ekle</button></form>`;
 }
 function cizGecmis() {
   const G = S.gecmis.slice().sort((a, b) => b.gun.localeCompare(a.gun));
@@ -202,7 +218,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if (d.p) return git(d.p);
   if (d.git) return git(d.git);
-  if (d.suz) { suz.has(d.suz) ? suz.delete(d.suz) : suz.add(d.suz); if (uclu.length) sec3(); cizAksam(); if (suz.size && !S.yemek.some(y => [...suz].every(t => y.tag.includes(t)))) toast("Bu süzgeçlere uyan yemek yok."); return; }
+  if (d.suz) { suz.has(d.suz) ? suz.delete(d.suz) : suz.add(d.suz); if (uclu.length) sec3(); cizAksam(); if (suz.size && !S.yemek.some(uyar)) toast("Bu süzgeçlere uyan yemek yok."); return; }
   if (d.yeni) { yeniTag.has(d.yeni) ? yeniTag.delete(d.yeni) : yeniTag.add(d.yeni); b.setAttribute("aria-pressed", yeniTag.has(d.yeni)); return; }
   if (d.duz) { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); return; }
   if (d.yedik) { yedik(d.yedik); return git("aksam"); }
@@ -223,7 +239,7 @@ document.addEventListener("submit", e => {
   if (id === "f-tek") {
     const ad = $("#ad").value.trim().replace(/,/g, " "); if (!ad) return $("#ad").focus();
     if (S.yemek.some(y => kucuk(y.ad) === kucuk(ad))) return toast(`${ad} zaten listede`);
-    degistir(`${ad} eklendi`, () => { topluEkle(ad); S.yemek[S.yemek.length - 1].tag = [...yeniTag]; yeniTag.clear(); }); $("#ad").focus();
+    degistir(`${ad} eklendi`, () => { topluEkle(ad); const t = [...yeniTag]; tahmin(ad, t); S.yemek[S.yemek.length - 1].tag = t; yeniTag.clear(); }); $("#ad").focus();
   } else if (id === "f-toplu") {
     const m = $("#toplu").value; if (!m.trim()) return $("#toplu").focus();
     const once_ = S.yemek.length; degistir("", () => topluEkle(m)); const n = S.yemek.length - once_;
@@ -242,7 +258,7 @@ document.addEventListener("change", async e => {
       const v = JSON.parse(await e.target.files[0].text());
       const ok = Array.isArray(v.yemek) && Array.isArray(v.gecmis) && v.yemek.every(y => typeof y.id === "string" && /^[a-z0-9]+$/.test(y.id) && typeof y.ad === "string" && Array.isArray(y.tag)) && v.gecmis.every(g => /^\d{4}-\d\d-\d\d$/.test(g.gun) && typeof g.ad === "string");
       if (!ok) throw 0;
-      v.yemek.forEach(y => y.tag = y.tag.filter(t => t in TAGS));
+      goc(v.yemek);
       degistir("Yedek yüklendi", () => S = { yemek: v.yemek, gecmis: v.gecmis, ara: +v.ara || 7 });
     } catch (x) { toast("Bu dosya bir akşam yemeği yedeği değil."); }
   }
