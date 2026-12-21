@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Akşam yemeğine karar veremeyenler için: kendi yemek listenizden her akşam üç seçenek. Ücretsiz, üyelik yok, listeniz telefonunuzda kalır.">
+<link rel="canonical" href="https://junivagames.com/yemek/">
+<title>Bu Akşam Ne Yiyelim?</title>
+<meta name="theme-color" content="#1d4a86">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#e8eef0;--plate:#fff;--ink:#16243a;--soft:#53647a;--rim:#1d4a86;--line:#c3d0d8;--go:#c93a24;--go-ink:#fff;--ok:#2d6b4a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#101a28;--plate:#1b2839;--ink:#edf2f5;--soft:#a5b4c5;--rim:#7faae6;--line:#33445a;--go:#e2553d;--go-ink:#fff;--ok:#7cc79d;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:520px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
+h1{font-size:30px;line-height:1.12;margin:0 0 16px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:18px;margin:28px 0 8px}
+p{margin:0 0 12px}.soft{color:var(--soft);font-size:15px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--rim);outline-offset:2px}
+.go{width:100%;background:var(--go);color:var(--go-ink);font-weight:700;font-size:19px;border-radius:14px;padding:15px}
+.go:active{transform:translateY(1px)}
+.plain{width:100%;border:2px solid var(--line);border-radius:14px;font-weight:600;padding:10px 14px;background:var(--plate)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{border:2px solid var(--line);background:var(--plate);border-radius:999px;padding:6px 15px;font-size:15px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--rim);border-color:var(--rim);color:var(--bg)}
+/* emaye tabak: beyaz, lacivert kenarlı */
+.plate{display:block;width:100%;text-align:left;background:var(--plate);border:3px solid var(--rim);border-radius:22px;padding:17px 20px;margin:0 0 12px;animation:in .28s both}
+.plate:nth-child(2){animation-delay:.06s}.plate:nth-child(3){animation-delay:.12s}
+.plate:active{transform:scale(.985)}
+.plate b{display:block;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.plate span{color:var(--soft);font-size:15px}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.plate{animation:none}}
+.done{text-align:center;padding:34px 20px}.done b{font-size:32px;letter-spacing:-.02em}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
+li>.nm{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;padding:4px 0}
+.nm small{display:block;color:var(--soft);font-size:14px}
+.mini{font-size:15px;font-weight:600;color:var(--rim);padding:0 8px;white-space:nowrap}
+.del{color:var(--go)}
+input[type=text],textarea,select{width:100%;background:var(--plate);border:2px solid var(--line);border-radius:12px;padding:11px 13px}
+textarea{min-height:150px;resize:vertical}
+label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.box{background:var(--plate);border-radius:16px;padding:16px;margin:0 0 14px}
+.box input[type=text]{background:var(--bg)}.box .chips{margin:12px 0}
+.row{display:flex;gap:10px}.row>*{flex:1}
+nav{position:fixed;inset:auto 0 0;background:var(--plate);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:520px;margin:0 auto;display:flex}
+nav button{flex:1;min-height:58px;font-weight:600;font-size:15px;color:var(--soft);border-top:3px solid transparent}
+nav button[aria-current=page]{color:var(--rim);border-top-color:var(--rim)}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));max-width:488px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:8px;min-height:50px}
+#toast span{flex:1}#toast button{color:inherit;font-weight:700;text-decoration:underline;padding:0 10px}
+</style>
+</head>
+<body>
+<main>
+<section id="p-aksam"></section>
+<section id="p-liste" hidden></section>
+<section id="p-gecmis" hidden></section>
+</main>
+<div id="toast" role="status" hidden></div>
+<nav aria-label="Sayfalar"><div>
+<button data-p="aksam" aria-current="page">Bu akşam</button>
+<button data-p="liste">Yemeklerimiz</button>
+<button data-p="gecmis">Ne yedik</button>
+</div></nav>
+<script>
+"use strict";
+const KEY = "aksam-yemegi-1", TAGS = { hizli: "30 dakikadan kısa", etsiz: "Etsiz", disari: "Dışarıdan" };
+const ORNEK = `Mercimek çorbası, etsiz
+Kuru fasulye pilav
+Izgara köfte
+Fırında tavuk
+Makarna, hızlı, etsiz
+Menemen, hızlı, etsiz
+Mantı
+Taze fasulye, etsiz
+Karnıyarık
+Tavuk sote, hızlı
+Fırında balık
+Nohut yemeği, etsiz
+Ispanaklı yumurta, hızlı, etsiz
+Pide, dışarıdan
+Lahmacun, dışarıdan
+Döner, dışarıdan`;
+let S = { yemek: [], gecmis: [], ara: 7 };
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+let suz = new Set(), uclu = [], gorulen = new Set(), acik = null, yeniTag = new Set(), dahaFazla = null, zaman = 0;
+
+const $ = s => document.querySelector(s);
+const esc = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const kucuk = t => t.trim().toLocaleLowerCase("tr");
+const gunStr = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+// Gece 04.00'e kadar hâlâ "bu akşam" sayılır
+const bugun = () => gunStr(new Date(Date.now() - 4 * 36e5));
+const fark = g => Math.round((new Date(bugun() + "T12:00") - new Date(g + "T12:00")) / 864e5);
+const once = g => { const n = fark(g); return n <= 0 ? "bugün" : n === 1 ? "dün" : `${n} gün önce`; };
+const yemek = id => S.yemek.find(y => y.id === id);
+const son = id => S.gecmis.filter(g => g.id === id).map(g => g.gun).sort().pop();
+const kaydet = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("Kaydedilemedi: tarayıcı veri saklamaya izin vermiyor."); } };
+const etiket = y => y.tag.map(t => TAGS[t]).join(", ");
+
+function toast(m, geri) {
+  clearTimeout(zaman);
+  $("#toast").innerHTML = `<span>${esc(m)}</span>` + (geri ? "<button>Geri al</button>" : "");
+  if (geri) $("#toast button").onclick = () => { $("#toast").hidden = true; geri(); };
+  $("#toast").hidden = false; zaman = setTimeout(() => $("#toast").hidden = true, 6000);
+}
+// Değişiklikten önceki hali saklar, "Geri al" onu geri getirir
+function degistir(mesaj, f) {
+  const eski = JSON.stringify(S); f(); kaydet(); ciz();
+  toast(mesaj, () => { S = JSON.parse(eski); kaydet(); ciz(); });
+}
+
+function sec3(yenile) {
+  const uygun = S.yemek.filter(y => [...suz].every(t => y.tag.includes(t)));
+  if (!yenile) gorulen.clear();
+  const puan = y => { const s = son(y.id); return s ? fark(s) : 60; };
+  const cek = (liste, n) => { // uzun süredir yenmeyenin şansı biraz daha yüksek
+    const out = []; liste = liste.slice();
+    while (out.length < n && liste.length) {
+      const w = liste.map(y => 1 + Math.min(puan(y), 60) / 20); let r = Math.random() * w.reduce((a, b) => a + b, 0), i = 0;
+      while (i < w.length - 1 && (r -= w[i]) > 0) i++;
+      out.push(liste.splice(i, 1)[0]);
+    } return out;
+  };
+  const taze = uygun.filter(y => puan(y) >= S.ara);
+  if (taze.every(y => gorulen.has(y.id))) gorulen.clear();
+  let r = cek(taze.filter(y => !gorulen.has(y.id)), 3);
+  if (r.length < 3) r = r.concat(cek(taze.filter(y => !r.includes(y)), 3 - r.length));
+  if (r.length < 3) r = r.concat(uygun.filter(y => !r.includes(y)).sort((a, b) => puan(b) - puan(a)).slice(0, 3 - r.length));
+  r.forEach(y => gorulen.add(y.id)); uclu = r.map(y => y.id);
+}
+function yedik(id) {
+  degistir(`Bu akşam: ${yemek(id).ad}`, () => {
+    S.gecmis = S.gecmis.filter(g => g.gun !== bugun()); S.gecmis.push({ id, ad: yemek(id).ad, gun: bugun() }); uclu = [];
+  });
+}
+function topluEkle(metin) {
+  let n = 0;
+  for (const satir of metin.split("\n")) {
+    const [ad, ...ek] = satir.split(",").map(x => x.trim());
+    if (!ad || S.yemek.some(y => kucuk(y.ad) === kucuk(ad))) continue;
+    const k = ek.map(kucuk), tag = [];
+    if (k.some(x => /^h[ıi]zl[ıi]/.test(x))) tag.push("hizli");
+    if (k.some(x => x.startsWith("etsiz"))) tag.push("etsiz");
+    if (k.some(x => /^d[ıi][şs]ar/.test(x))) tag.push("disari");
+    S.yemek.push({ id: Date.now().toString(36) + (n++) + Math.random().toString(36).slice(2, 6), ad, tag });
+  } return n;
+}
+const cipler = (secili, isim) => `<div class="chips">${Object.entries(TAGS).map(([k, v]) => `<button type="button" class="chip" data-${isim}="${k}" aria-pressed="${secili.has(k)}">${v}</button>`).join("")}</div>`;
+
+function cizAksam() {
+  const p = $("#p-aksam"), b = S.gecmis.find(g => g.gun === bugun());
+  if (!S.yemek.length) {
+    p.innerHTML = `<h1>Bu akşam ne yiyelim?</h1><p>Önce evde yaptığınız yemekleri ekleyin, sonra her akşam buradan üç seçenek çıksın.</p>
+      <button class="go" data-git="liste">Yemekleri ekle</button><p></p><button class="plain" data-a="ornek">Örnek listeyle dene</button>`; return;
+  }
+  if (b) {
+    p.innerHTML = `<h1>Bu akşam belli oldu</h1><div class="plate done"><b>${esc(b.ad)}</b><span>Afiyet olsun</span></div><button class="plain" data-a="vazgec">Vazgeçtik, yeniden seçelim</button>`; return;
+  }
+  p.innerHTML = `<h1>Bu akşam ne yiyelim?</h1>${cipler(suz, "suz")}` + (uclu.length
+    ? `<div>${uclu.map(id => { const y = yemek(id), s = son(id); return `<button class="plate" data-yedik="${id}"><b>${esc(y.ad)}</b><span>${s ? "Son yediğiniz: " + once(s) : "Henüz kaydı yok"}${y.tag.length ? " · " + etiket(y) : ""}</span></button>`; }).join("")}</div>
+       <p class="soft">Seçtiğinize dokunun.</p><button class="plain" data-a="baska">Başka seçenekler göster</button>`
+    : `<button class="go" data-a="oner">Üç seçenek göster</button>`);
+}
+function cizListe() {
+  const L = S.yemek.slice().sort((a, b) => a.ad.localeCompare(b.ad, "tr"));
+  $("#p-liste").innerHTML = `<h1>Yemeklerimiz</h1>
+    <form class="box" id="f-tek"><label for="ad">Yemek ekle</label><input type="text" id="ad" autocomplete="off" placeholder="Örneğin: Karnıyarık">${cipler(yeniTag, "yeni")}<button class="go">Ekle</button></form>
+    ${L.length ? `<p class="soft">${L.length} yemek. Düzenlemek için adına dokunun.</p>` : ""}
+    <ul>${L.map(y => acik === y.id
+      ? `<li style="display:block"><form class="box" id="f-duz"><label for="duz">Yemeğin adı</label><input type="text" id="duz" value="${esc(y.ad)}">${cipler(new Set(y.tag), "duz")}<div class="row"><button class="go">Kaydet</button><button type="button" class="plain del" data-sil="${y.id}">Sil</button></div></form></li>`
+      : `<li><button class="nm" data-ac="${y.id}">${esc(y.ad)}${y.tag.length ? `<small>${etiket(y)}</small>` : ""}</button><button class="mini" data-yedik="${y.id}">Bu akşam bu</button></li>`).join("")}</ul>
+    <h2>Topluca ekle</h2><p class="soft">Her satıra bir yemek yazın. İsterseniz virgülle hızlı, etsiz ya da dışarıdan ekleyin.</p>
+    <form id="f-toplu"><label for="toplu">Yemek listesi</label><textarea id="toplu" placeholder="Menemen, hızlı, etsiz&#10;Kuru fasulye&#10;Lahmacun, dışarıdan"></textarea><p></p><button class="plain">Hepsini ekle</button></form>`;
+}
+function cizGecmis() {
+  const G = S.gecmis.slice().sort((a, b) => b.gun.localeCompare(a.gun));
+  $("#p-gecmis").innerHTML = `<h1>Ne yedik</h1>` + (G.length
+    ? `<ul>${G.slice(0, 60).map(g => `<li><span class="nm">${esc(g.ad)}<small>${new Date(g.gun + "T12:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" })}</small></span><button class="mini del" data-gsil="${g.gun}" aria-label="${esc(g.ad)} kaydını sil">Sil</button></li>`).join("")}</ul>`
+    : `<p>Henüz kayıt yok. Akşam bir yemek seçince burada görünür.</p>`) + `
+    <h2>Ayarlar</h2><label for="ara">Yediğimiz yemek kaç gün tekrar çıkmasın?</label>
+    <select id="ara">${[3, 5, 7, 10, 14, 21].map(n => `<option value="${n}"${n === S.ara ? " selected" : ""}>${n} gün</option>`).join("")}</select>
+    <h2>Yedek</h2><p class="soft">Liste yalnızca bu telefonda durur. Arada bir yedeğini alın.</p>
+    <div class="row"><button class="plain" data-a="yedek">Yedek al</button><button class="plain" data-a="yukle">Yedekten yükle</button></div><input type="file" id="dosya" accept=".json,application/json" hidden>`;
+}
+function ciz() { uclu = uclu.filter(yemek); cizAksam(); cizListe(); cizGecmis(); }
+function git(p) {
+  document.querySelectorAll("main>section").forEach(s => s.hidden = s.id !== "p-" + p);
+  document.querySelectorAll("nav button").forEach(b => b.dataset.p === p ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  scrollTo(0, 0);
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.p) return git(d.p);
+  if (d.git) return git(d.git);
+  if (d.suz) { suz.has(d.suz) ? suz.delete(d.suz) : suz.add(d.suz); if (uclu.length) sec3(); cizAksam(); if (suz.size && !S.yemek.some(y => [...suz].every(t => y.tag.includes(t)))) toast("Bu süzgeçlere uyan yemek yok."); return; }
+  if (d.yeni) { yeniTag.has(d.yeni) ? yeniTag.delete(d.yeni) : yeniTag.add(d.yeni); b.setAttribute("aria-pressed", yeniTag.has(d.yeni)); return; }
+  if (d.duz) { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); return; }
+  if (d.yedik) { yedik(d.yedik); return git("aksam"); }
+  if (d.ac) { acik = d.ac; cizListe(); return $("#duz").focus(); }
+  if (d.sil) { const y = yemek(d.sil); acik = null; return degistir(`${y.ad} silindi`, () => S.yemek = S.yemek.filter(x => x !== y)); }
+  if (d.gsil) return degistir("Kayıt silindi", () => S.gecmis = S.gecmis.filter(g => g.gun !== d.gsil));
+  if (d.a === "ornek") return degistir("Örnek liste eklendi", () => topluEkle(ORNEK));
+  if (d.a === "oner" || d.a === "baska") { sec3(d.a === "baska"); cizAksam(); if (!uclu.length) toast("Bu süzgeçlere uyan yemek yok."); return; }
+  if (d.a === "vazgec") return degistir("Bu akşamki seçim kaldırıldı", () => S.gecmis = S.gecmis.filter(g => g.gun !== bugun()));
+  if (d.a === "yukle") return $("#dosya").click();
+  if (d.a === "yedek") {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: "application/json" }));
+    a.download = `aksam-yemegi-${bugun()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast("Yedek indirildi");
+  }
+});
+document.addEventListener("submit", e => {
+  e.preventDefault(); const id = e.target.id;
+  if (id === "f-tek") {
+    const ad = $("#ad").value.trim().replace(/,/g, " "); if (!ad) return $("#ad").focus();
+    if (S.yemek.some(y => kucuk(y.ad) === kucuk(ad))) return toast(`${ad} zaten listede`);
+    degistir(`${ad} eklendi`, () => { topluEkle(ad); S.yemek[S.yemek.length - 1].tag = [...yeniTag]; yeniTag.clear(); }); $("#ad").focus();
+  } else if (id === "f-toplu") {
+    const m = $("#toplu").value; if (!m.trim()) return $("#toplu").focus();
+    const once_ = S.yemek.length; degistir("", () => topluEkle(m)); const n = S.yemek.length - once_;
+    $("#toast span").textContent = n ? `${n} yemek eklendi` : "Yeni yemek yok, hepsi zaten listede"; scrollTo(0, 0);
+  } else if (id === "f-duz") {
+    const y = yemek(acik), ad = $("#duz").value.trim(); if (!ad) return $("#duz").focus();
+    if (S.yemek.some(x => x !== y && kucuk(x.ad) === kucuk(ad))) return toast(`${ad} zaten listede`);
+    const tag = [...e.target.querySelectorAll("[data-duz][aria-pressed=true]")].map(b => b.dataset.duz);
+    acik = null; degistir("Kaydedildi", () => { const z = yemek(y.id); z.ad = ad; z.tag = tag; S.gecmis.forEach(g => { if (g.id === y.id) g.ad = ad; }); });
+  }
+});
+document.addEventListener("change", async e => {
+  if (e.target.id === "ara") { S.ara = +e.target.value; uclu = []; kaydet(); cizAksam(); toast("Kaydedildi"); }
+  if (e.target.id === "dosya" && e.target.files[0]) {
+    try {
+      const v = JSON.parse(await e.target.files[0].text());
+      const ok = Array.isArray(v.yemek) && Array.isArray(v.gecmis) && v.yemek.every(y => typeof y.id === "string" && /^[a-z0-9]+$/.test(y.id) && typeof y.ad === "string" && Array.isArray(y.tag)) && v.gecmis.every(g => /^\d{4}-\d\d-\d\d$/.test(g.gun) && typeof g.ad === "string");
+      if (!ok) throw 0;
+      v.yemek.forEach(y => y.tag = y.tag.filter(t => t in TAGS));
+      degistir("Yedek yüklendi", () => S = { yemek: v.yemek, gecmis: v.gecmis, ara: +v.ara || 7 });
+    } catch (x) { toast("Bu dosya bir akşam yemeği yedeği değil."); }
+  }
+});
+let acilis = bugun();
+document.addEventListener("visibilitychange", () => { if (!document.hidden && bugun() !== acilis) { acilis = bugun(); uclu = []; ciz(); } });
+ciz();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
