@@ -6,74 +6,111 @@
 <meta name="description" content="Akşam yemeğine karar veremeyenler için: kendi yemek listenizden her akşam üç seçenek. Ücretsiz, üyelik yok, listeniz telefonunuzda kalır.">
 <link rel="canonical" href="https://junivagames.com/yemek/">
 <title>Bu Akşam Ne Yiyelim?</title>
-<meta name="theme-color" content="#1d4a86">
+<meta name="theme-color" content="#0f2449">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#e8eef0;--plate:#fff;--ink:#16243a;--soft:#53647a;--rim:#1d4a86;--line:#c3d0d8;--go:#c93a24;--go-ink:#fff;--ok:#2d6b4a;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#101a28;--plate:#1b2839;--ink:#edf2f5;--soft:#a5b4c5;--rim:#7faae6;--line:#33445a;--go:#e2553d;--go-ink:#fff;--ok:#7cc79d;color-scheme:dark}}
+@font-face{font-family:Fredoka;src:url(fredoka.woff) format("woff");font-weight:700;font-display:swap}
+:root{--gece:#122b55;--gece2:#1d4a86;--isik:#ffd36b;--kart:#fff;--ink:#16243a;--soft:#566880;--acik:#c4d5ee;--line:#d9e2ea;--go:#c93a24;--rim:#1d4a86;color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-main{max-width:520px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
-h1{font-size:30px;line-height:1.12;margin:0 0 16px;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:18px;margin:28px 0 8px}
-p{margin:0 0 12px}.soft{color:var(--soft);font-size:15px}
+html{background:var(--gece);overflow-x:clip}
+body{margin:0;overflow-x:clip;min-height:100vh;color:var(--ink);font:17px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;background:linear-gradient(#0f2449,#1d4a86 560px,#1d4a86)}
+main{position:relative;max-width:520px;margin:0 auto;padding:calc(26px + env(safe-area-inset-top)) 16px calc(116px + env(safe-area-inset-bottom))}
+/* sofranın üstündeki lamba ve ışığı */
+.lamba{position:absolute;top:0;right:22px;width:96px;height:104px;z-index:1;pointer-events:none}
+.isik{position:absolute;top:60px;right:-130px;width:400px;height:400px;background:radial-gradient(closest-side,rgb(255 214 107 / .42),rgb(255 214 107 / .14) 55%,transparent);pointer-events:none}
+section{position:relative;z-index:2}
+h1,h2,.go,.plate b,.done b,nav button{font-family:Fredoka,system-ui,sans-serif;font-weight:700}
+h1{color:#fff;font-size:34px;line-height:1.08;margin:0 118px 26px 0;min-height:74px;letter-spacing:-.005em;text-wrap:balance}
+h2{color:#fff;font-size:21px;margin:30px 0 8px}
+p{margin:0 0 12px;color:#fff}.soft{color:var(--acik);font-size:15px}
+section>label,form>label{color:#fff}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px}
-:focus-visible{outline:3px solid var(--rim);outline-offset:2px}
-.go{width:100%;background:var(--go);color:var(--go-ink);font-weight:700;font-size:19px;border-radius:14px;padding:15px}
-.go:active{transform:translateY(1px)}
-.plain{width:100%;border:2px solid var(--line);border-radius:14px;font-weight:600;padding:10px 14px;background:var(--plate)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.chip{border:2px solid var(--line);background:var(--plate);border-radius:999px;padding:6px 15px;font-size:15px;font-weight:600}
-.chip[aria-pressed=true]{background:var(--rim);border-color:var(--rim);color:var(--bg)}
-/* emaye tabak: beyaz, lacivert kenarlı */
-.plate{display:block;width:100%;text-align:left;background:var(--plate);border:3px solid var(--rim);border-radius:22px;padding:17px 20px;margin:0 0 12px;animation:in .28s both}
-.plate:nth-child(2){animation-delay:.06s}.plate:nth-child(3){animation-delay:.12s}
-.plate:active{transform:scale(.985)}
-.plate b{display:block;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
-.plate span{color:var(--soft);font-size:15px}
-@keyframes in{from{opacity:0;transform:translateY(10px)}}
-@media (prefers-reduced-motion:reduce){.plate{animation:none}}
-.done{text-align:center;padding:34px 20px}.done b{font-size:32px;letter-spacing:-.02em}
+:focus-visible{outline:3px solid var(--isik);outline-offset:2px}
+.sheet :focus-visible,.box :focus-visible,nav :focus-visible{outline-color:var(--go)}
+.go{width:100%;background:var(--go);color:#fff;font-size:21px;border-radius:18px;padding:14px;box-shadow:0 5px 0 #8f2413}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #8f2413}
+.plain{width:100%;border:2px solid rgb(255 255 255 / .45);border-radius:18px;font-weight:600;padding:10px 14px;color:#fff}
+.box .plain{border-color:var(--line);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:4px 15px 4px 7px;font-size:16px;font-weight:600;background:rgb(255 255 255 / .14);color:#fff}
+.chip svg{width:32px;height:32px;flex:none}.chip svg.kucuk{width:22px;height:22px;margin:0 2px 0 5px}.chip.yalin{padding-left:15px}
+.box .chip{background:#edf2f6;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--isik);color:var(--ink)}
+.plate{display:flex;align-items:center;gap:15px;width:100%;text-align:left;background:var(--kart);border-radius:24px;padding:13px 18px 13px 13px;margin:0 0 13px;box-shadow:0 5px 0 #0c1e3d59;animation:in .32s both}
+.plate:nth-child(2){animation-delay:.07s}.plate:nth-child(3){animation-delay:.14s}
+.plate:active{transform:translateY(3px);box-shadow:0 2px 0 #0c1e3d59}
+.plate svg{width:88px;height:88px;flex:none}.plate div{min-width:0;flex:1}
+.plate b{display:block;font-size:23px;line-height:1.15;overflow-wrap:anywhere}
+.plate span{display:block;color:var(--soft);font-size:15px;margin-top:3px}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.done{text-align:center;padding:22px 0 30px}.done svg{width:min(250px,70vw);height:min(250px,70vw);animation:koy .45s cubic-bezier(.3,1.5,.5,1) both}
+.done b{display:block;color:#fff;font-size:36px;line-height:1.1;margin:16px 0 4px;overflow-wrap:anywhere}.done span{color:var(--isik);font-size:19px;font-weight:600}
+@keyframes koy{from{opacity:0;transform:scale(.7) rotate(-14deg)}}
+@media (prefers-reduced-motion:reduce){.plate,.done svg{animation:none}}
+.bos{display:flex;justify-content:center;gap:4px;margin:4px 0 20px}.bos svg{width:31%;height:auto;aspect-ratio:1}.bos svg:nth-child(2){transform:translateY(16px)}
 ul{list-style:none;margin:0;padding:0}
-li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
-li>.nm{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;padding:4px 0}
-.nm small{display:block;color:var(--soft);font-size:14px}
-.mini{font-size:15px;font-weight:600;color:var(--rim);padding:0 8px;white-space:nowrap}
-.del{color:var(--go)}
-input[type=text],textarea,select{width:100%;background:var(--plate);border:2px solid var(--line);border-radius:12px;padding:11px 13px}
+.sheet{background:var(--kart);border-radius:24px;padding:6px 14px;margin:0 0 14px}
+li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:7px 0}
+li:last-child{border:0}li>svg{width:46px;height:46px;flex:none}
+li>.nm{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;padding:4px 0;font-weight:600}
+.nm small{display:block;color:var(--soft);font-size:14px;font-weight:400}
+.mini{font-size:15px;font-weight:600;color:var(--rim);padding:0 6px;white-space:nowrap}
+.del,.box .del{color:var(--go)}
+input[type=text],textarea,select{width:100%;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:11px 13px}
 textarea{min-height:150px;resize:vertical}
 label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
-.box{background:var(--plate);border-radius:16px;padding:16px;margin:0 0 14px}
-.box input[type=text]{background:var(--bg)}.box .chips{margin:12px 0}
+.box{background:var(--kart);border-radius:24px;padding:16px;margin:0 0 16px}li .box{padding:10px 0;margin:0}
+.box>label{color:var(--ink)}.box .chips{margin:12px 0 16px}
 .row{display:flex;gap:10px}.row>*{flex:1}
-nav{position:fixed;inset:auto 0 0;background:var(--plate);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav{position:fixed;z-index:5;inset:auto 0 0;background:#fff;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 18px #0c1e3d40}
 nav div{max-width:520px;margin:0 auto;display:flex}
-nav button{flex:1;min-height:58px;font-weight:600;font-size:15px;color:var(--soft);border-top:3px solid transparent}
-nav button[aria-current=page]{color:var(--rim);border-top-color:var(--rim)}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));max-width:488px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:8px;min-height:50px}
-#toast span{flex:1}#toast button{color:inherit;font-weight:700;text-decoration:underline;padding:0 10px}
+nav button{flex:1;min-height:66px;font-size:15px;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav svg{width:25px;height:25px}
+nav button[aria-current=page]{color:var(--go)}
+#toast{position:fixed;z-index:6;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));max-width:488px;margin:0 auto;background:#0a1a36;color:#fff;border-radius:16px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:8px;min-height:52px;box-shadow:0 4px 18px #0006}
+#toast span{flex:1}#toast button{color:var(--isik);font-weight:700;padding:0 10px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="tabak" viewBox="0 0 100 100"><ellipse cx="50" cy="54" rx="46" ry="45" fill="#0c1e3d" opacity=".13"/><circle cx="50" cy="50" r="46" fill="#1d4a86"/><circle cx="50" cy="50" r="42.5" fill="#fff"/><circle cx="50" cy="50" r="31" fill="#e3ebf0"/><circle cx="50" cy="51.5" r="30" fill="#f6f9fb"/></symbol>
+<symbol id="y-et" viewBox="0 0 100 100"><use href="#tabak"/><g transform="rotate(-18 50 50)"><g fill="#6d3420"><rect x="29" y="31" width="40" height="14" rx="7"/><rect x="29" y="49" width="40" height="14" rx="7"/></g><g fill="#97502f"><rect x="29" y="29.500" width="40" height="13" rx="6.500"/><rect x="29" y="47.500" width="40" height="13" rx="6.500"/></g><path d="M38 31v10M47 31v10M56 31v10M38 49v10M47 49v10M56 49v10" stroke="#5b2917" stroke-width="2.600" stroke-linecap="round"/></g><circle cx="61" cy="68" r="8.500" fill="#d8402a"/><circle cx="61" cy="68" r="6" fill="#f07a5c"/><path d="M61 63v10M56 68h10" stroke="#d8402a" stroke-width="1.800"/><path d="M34 70c5 5 12 5 15 1" fill="none" stroke="#4d9a4a" stroke-width="6" stroke-linecap="round"/></symbol>
+<symbol id="y-tavuk" viewBox="0 0 100 100"><use href="#tabak"/><g fill="#fff6df" stroke="#b99a6b" stroke-width="2.600"><circle cx="75" cy="66" r="5.500"/><circle cx="67" cy="75" r="5.500"/></g><path d="M57 57l13 13" stroke="#b99a6b" stroke-width="11.500" stroke-linecap="round"/><path d="M57 57l14 14" stroke="#fff6df" stroke-width="7" stroke-linecap="round"/><path d="M65 65c-3-2-5-1-9 1-10 5-23 2-29-7-7-11-3-25 8-31 12-6 26 0 30 12 2 7-1 11-1 16 0 4 3 6 1 9z" fill="#a85c1b"/><path d="M62 62c-3-1-5 0-8 1-9 3-19 1-24-7-6-9-2-21 7-26 11-5 22 0 25 10 2 6-1 10-1 15 0 3 2 5 1 7z" fill="#e0913a"/><path d="M36 43c1-6 5-9 11-9" fill="none" stroke="#fbd08c" stroke-width="4.500" stroke-linecap="round"/><g fill="#4d9a4a"><ellipse cx="33" cy="72" rx="7.500" ry="3.800" transform="rotate(25 33 72)"/><ellipse cx="46" cy="77" rx="7.500" ry="3.800" transform="rotate(-10 46 77)"/></g></symbol>
+<symbol id="y-balik" viewBox="0 0 100 100"><use href="#tabak"/><path d="M70 49l13-10c2 6 2 14 0 21z" fill="#4c7f9f"/><path d="M19 50c9-16 38-19 54-1-15 18-45 18-54 1z" fill="#5f97b8"/><path d="M20 51c12 8 38 9 52-1-15 17-43 17-52 1z" fill="#d6e7ee"/><path d="M42 36c5-6 12-6 17-1z" fill="#4c7f9f"/><circle cx="31" cy="47" r="3.200" fill="#fff"/><circle cx="31" cy="47" r="1.700" fill="#16243a"/><path d="M39 42c3 5 3 11 0 16M49 43c3 4 3 9 0 13M58 44c2 3 2 7 0 10" fill="none" stroke="#4c7f9f" stroke-width="2" stroke-linecap="round"/><circle cx="60" cy="72" r="8.500" fill="#f0b91f"/><circle cx="60" cy="72" r="6.600" fill="#ffe27a"/><path d="M60 66v12M54.500 69l11 6M54.500 75l11-6" stroke="#f0b91f" stroke-width="1.500"/></symbol>
+<symbol id="y-etsiz" viewBox="0 0 100 100"><use href="#tabak"/><path d="M32 64c-8-9-3-22 9-24 10-2 12-10 20-10 9 0 13 9 9 17-6 13-27 28-38 17z" fill="#44265f"/><path d="M33 61c-6-8-2-18 8-20 10-2 13-9 20-9 7 0 10 7 7 13-6 12-26 25-35 16z" fill="#6a3f8f"/><path d="M39 50c4-5 11-5 16-10" fill="none" stroke="#a37cc4" stroke-width="3.600" stroke-linecap="round"/><path d="M59 31c2-6 7-8 12-7-1 3 2 6 6 7-2 4-7 7-11 6-1 3-4 3-6 1z" fill="#4d9a4a"/><circle cx="65" cy="66" r="9" fill="#c93a24"/><circle cx="64" cy="65" r="7.500" fill="#e4563c"/><path d="M60 59l5 3 5-3-2 5h-6z" fill="#4d9a4a"/></symbol>
+<symbol id="y-corba" viewBox="0 0 100 100"><use href="#tabak"/><circle cx="50" cy="50" r="33" fill="#1d4a86"/><circle cx="50" cy="50" r="30.500" fill="#fff"/><circle cx="50" cy="51" r="26.500" fill="#d9761c"/><circle cx="50" cy="52" r="25.500" fill="#f0982f"/><path d="M36 46c5-7 15-9 22-4 6 5 3 13-4 13-6 0-7-7-2-8" fill="none" stroke="#c93a24" stroke-width="3.200" stroke-linecap="round"/><g fill="#3f8a42"><ellipse cx="41" cy="62" rx="5.500" ry="2.800" transform="rotate(30 41 62)"/><ellipse cx="60" cy="64" rx="5.500" ry="2.800" transform="rotate(-30 60 64)"/></g></symbol>
+<symbol id="y-makarna" viewBox="0 0 100 100"><use href="#tabak"/><circle cx="50" cy="52" r="25" fill="#e0a52c"/><g fill="none" stroke="#f8d56c" stroke-width="4" stroke-linecap="round"><path d="M28 50c3-15 25-22 38-11 11 11 6 29-10 32-14 2-25-9-20-20 5-10 21-10 25-1 3 8-5 15-12 12"/><path d="M33 68c9 9 27 9 36-2M34 36c7-9 23-11 32-2"/></g><path d="M38 47c2-8 11-11 17-8 8 1 11 9 7 14-3 6-10 5-14 5-7 1-12-5-10-11z" fill="#c93a24"/><path d="M42 46c2-4 7-5 10-4" fill="none" stroke="#f07a5c" stroke-width="3" stroke-linecap="round"/><path d="M50 50c1-6 7-8 12-6-1 5-6 8-12 6z" fill="#3f8a42"/></symbol>
+<symbol id="y-yumurta" viewBox="0 0 100 100"><path d="M78 72l14 14" stroke="#16243a" stroke-width="10" stroke-linecap="round"/><circle cx="47" cy="47" r="42" fill="#16243a"/><circle cx="47" cy="47" r="37" fill="#33445c"/><circle cx="47" cy="48" r="32" fill="#c93a24"/><path d="M22 40c4-15 21-22 34-15 9 2 20 9 19 21 2 14-9 26-22 28-15 3-31-9-30-24z" fill="#e4563c"/><path d="M29 41c3-8 13-9 18-4 7 3 5 13-2 15-8 3-18-3-16-11z" fill="#fff"/><circle cx="39" cy="43" r="6" fill="#f7b722"/><path d="M50 58c1-8 11-10 16-4 6 5 1 13-6 13-6 1-11-3-10-9z" fill="#fff"/><circle cx="59" cy="59" r="5.500" fill="#f7b722"/><g fill="#3f8a42"><rect x="55" y="33" width="10" height="4.500" rx="2.200" transform="rotate(35 60 35)"/><rect x="32" y="60" width="10" height="4.500" rx="2.200" transform="rotate(-25 37 62)"/></g></symbol>
+<symbol id="y-hamur" viewBox="0 0 100 100"><use href="#tabak"/><g transform="rotate(-24 50 50)"><path d="M10 50c12-13 22-19 40-19s28 6 40 19c-12 13-22 19-40 19s-28-6-40-19z" fill="#b87326"/><path d="M12 48.500c12-12 21-17 38-17s26 5 38 17c-12 12-21 17-38 17s-26-5-38-17z" fill="#e7ad54"/><path d="M22 48.500c9-8 16-11 28-11s19 3 28 11c-9 8-16 11-28 11s-19-3-28-11z" fill="#a8472c"/><g fill="#f8d56c"><circle cx="38" cy="46" r="4"/><circle cx="51" cy="52" r="4.500"/><circle cx="63" cy="46" r="3.600"/></g><g fill="#4d9a4a"><circle cx="45" cy="42" r="2.600"/><circle cx="58" cy="43" r="2.400"/><circle cx="41" cy="53" r="2.400"/></g></g></symbol>
+<symbol id="y-pilav" viewBox="0 0 100 100"><use href="#tabak"/><path d="M25 48c-1-13 10-21 22-20 10 0 17 8 15 19-1 11-8 17-19 17s-17-6-18-16z" fill="#dcd5bd"/><path d="M26 46c-1-12 9-18 20-17 10 0 16 7 14 16-1 10-7 15-17 15s-16-5-17-14z" fill="#fdf8e6"/><g stroke="#dcd5bd" stroke-width="2.600" stroke-linecap="round"><path d="M35 37l4 2M45 35l4-2M52 42l3 3M34 47l4-2M43 45l4 2M46 54l4-2M37 54l3 2"/></g><path d="M46 63c3-11 14-15 24-11 8 4 7 16-1 21-9 5-24 2-23-10z" fill="#c4481f"/><g fill="#f6dfb4"><ellipse cx="56" cy="60" rx="5" ry="3.300" transform="rotate(20 56 60)"/><ellipse cx="66" cy="59" rx="5" ry="3.300" transform="rotate(-30 66 59)"/><ellipse cx="63" cy="68" rx="5" ry="3.300"/><ellipse cx="53" cy="68" rx="4.500" ry="3" transform="rotate(-20 53 68)"/></g></symbol>
+<symbol id="y-disari" viewBox="0 0 100 100"><ellipse cx="50" cy="91" rx="34" ry="5" fill="#0c1e3d" opacity=".13"/><path d="M37 28c0-17 26-17 26 0" fill="none" stroke="#7c4a1d" stroke-width="4.500"/><path d="M20 28h60l-5 62H25z" fill="#d79a52"/><path d="M20 28h60l-1 9H21z" fill="#b87a36"/><path d="M62 37h17l-4 53H60z" fill="#c78743"/><circle cx="47" cy="63" r="15" fill="#fff"/><path d="M42 55v5c0 4 5 4 5 0v-5M44.500 55v16" fill="none" stroke="#c93a24" stroke-width="2.300" stroke-linecap="round"/><path d="M53 71V55c-3 1-4 6-3 9h3" fill="none" stroke="#c93a24" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="y-genel" viewBox="0 0 100 100"><use href="#tabak"/><g fill="none" stroke="#1d4a86" stroke-width="4.200" stroke-linecap="round" stroke-linejoin="round"><path d="M34 31v9c0 9 12 9 12 0v-9M40 31v38"/><path d="M61 69V31c-7 3-9 14-7 21h7"/></g></symbol>
+<symbol id="i-hizli" viewBox="0 0 24 24"><path d="M14 1L4 14h6l-1 9 11-14h-7z" fill="#ffc53d" stroke="#8a5a00" stroke-width="1.200" stroke-linejoin="round"/></symbol>
+<symbol id="i-aksam" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 10 4a7 7 0 0 0 10 10.500z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/></symbol>
+<symbol id="i-liste" viewBox="0 0 24 24"><path d="M7 3v5c0 4 5 4 5 0V3M9.500 3v18M18 21V3c-3 1.500-4 6-3 10h3" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-gecmis" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 3v5M16 3v5M8 13.500l3 3 5-5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="lamba" viewBox="0 0 120 130"><path d="M60 0v62" stroke="#0a1a36" stroke-width="3"/><path d="M52 60h16v9H52z" fill="#a82d1a"/><path d="M14 108c2-26 20-41 46-41s44 15 46 41z" fill="#c93a24"/><path d="M26 101c3-15 12-24 25-27" fill="none" stroke="#f07a5c" stroke-width="5" stroke-linecap="round"/><path d="M12 107h96v6H12z" fill="#a82d1a"/><path d="M46 113h28c0 18-28 18-28 0z" fill="#fff3c4"/></symbol>
+</svg>
 <main>
+<div class="isik" aria-hidden="true"></div><svg class="lamba" aria-hidden="true"><use href="#lamba"/></svg>
 <section id="p-aksam"></section>
 <section id="p-liste" hidden></section>
 <section id="p-gecmis" hidden></section>
 </main>
 <div id="toast" role="status" hidden></div>
 <nav aria-label="Sayfalar"><div>
-<button data-p="aksam" aria-current="page">Bu akşam</button>
-<button data-p="liste">Yemeklerimiz</button>
-<button data-p="gecmis">Ne yedik</button>
+<button data-p="aksam" aria-current="page"><svg aria-hidden="true"><use href="#i-aksam"/></svg>Bu akşam</button>
+<button data-p="liste"><svg aria-hidden="true"><use href="#i-liste"/></svg>Yemeklerimiz</button>
+<button data-p="gecmis"><svg aria-hidden="true"><use href="#i-gecmis"/></svg>Ne yedik</button>
 </div></nav>
 <script>
 "use strict";
 const KEY = "aksam-yemegi-1", TUR = { et: "Et", tavuk: "Tavuk", balik: "Balık", etsiz: "Etsiz" };
-const SUZ = { ...TUR, hizli: "30 dakikadan kısa" }, TAGS = { ...SUZ, aylik: "Ayda bir çıksın" };
+const SUZ = { ...TUR, hizli: "Hızlı" }, TAGS = { ...SUZ, aylik: "Ayda bir çıksın" };
 const ORNEK = `Mercimek çorbası, etsiz
 Kuru fasulye pilav
 Izgara köfte, et
@@ -170,19 +207,24 @@ function topluEkle(metin) {
     S.yemek.push({ id: Date.now().toString(36) + (n++) + Math.random().toString(36).slice(2, 6), ad, tag });
   } return n;
 }
-const cipler = (secili, isim, hangi = TAGS) => `<div class="chips">${Object.entries(hangi).map(([k, v]) => `<button type="button" class="chip" data-${isim}="${k}" aria-pressed="${secili.has(k)}">${v}</button>`).join("")}</div>`;
+// Yemeğin çizimi: önce adına, sonra türüne bakar
+const CIZIM = [["corba", /çorba/], ["disari", /^dışarıdan/], ["tavuk", /tavuk|tavuğ|piliç/], ["balik", /balık|balığ|hamsi|somon|levrek|çipura/], ["yumurta", /menemen|yumurta|omlet/], ["makarna", /makarna|spagetti|erişte|mantı/],
+  ["hamur", /pide|lahmacun|pizza|börek|gözleme|tost/], ["etsiz", /taze fasulye|ıspanak|patlıcan|karnıyarık|musakka|kabak|sebze|dolma|sarma|salata|brokoli|karnabahar|bamya|pırasa|zeytinyağlı|imam/], ["pilav", /pilav|bulgur|fasulye|nohut|barbunya/], ["et", /köfte|kebap|kebab|biftek|kavurma|güveç|döner|iskender|et sote/]];
+const cizim = (ad, tag) => { const a = kucuk(ad), c = CIZIM.find(([, x]) => x.test(a)); const t = c ? c[0] : (tag || []).find(k => k in TUR) || "genel"; return resim("y-" + t); };
+const resim = (id, sinif) => `<svg aria-hidden="true"${sinif ? ` class="${sinif}"` : ""}><use href="#${id}"/></svg>`;
+const cipler = (secili, isim, hangi = TAGS) => `<div class="chips">${Object.entries(hangi).map(([k, v]) => `<button type="button" class="chip${k === "aylik" ? " yalin" : ""}" data-${isim}="${k}" aria-pressed="${secili.has(k)}">${k in TUR ? resim("y-" + k) : k === "hizli" ? resim("i-hizli", "kucuk") : ""}${v}</button>`).join("")}</div>`;
 
 function cizAksam() {
   const p = $("#p-aksam"), b = S.gecmis.find(g => g.gun === bugun());
   if (!S.yemek.length) {
-    p.innerHTML = `<h1>Bu akşam ne yiyelim?</h1><p>Önce evde yaptığınız yemekleri ekleyin, sonra her akşam buradan üç seçenek çıksın.</p>
+    p.innerHTML = `<h1>Bu akşam ne yiyelim?</h1><div class="bos">${["corba", "etsiz", "pilav"].map(k => resim("y-" + k)).join("")}</div><p>Önce evde yaptığınız yemekleri ekleyin, sonra her akşam buradan üç seçenek çıksın.</p>
       <button class="go" data-git="liste">Yemekleri ekle</button><p></p><button class="plain" data-a="ornek">Örnek listeyle dene</button>`; return;
   }
   if (b) {
-    p.innerHTML = `<h1>Bu akşam belli oldu</h1><div class="plate done"><b>${esc(b.ad)}</b><span>Afiyet olsun</span></div><button class="plain" data-a="vazgec">Vazgeçtik, yeniden seçelim</button>`; return;
+    p.innerHTML = `<h1>Bu akşam belli oldu</h1><div class="done">${cizim(b.ad, (yemek(b.id) || {}).tag)}<b>${esc(b.ad)}</b><span>Afiyet olsun</span></div><button class="plain" data-a="vazgec">Vazgeçtik, yeniden seçelim</button>`; return;
   }
   p.innerHTML = `<h1>Bu akşam ne yiyelim?</h1>${cipler(suz, "suz", SUZ)}` + (uclu.length
-    ? `<div>${uclu.map(id => { const y = yemek(id), s = son(id); return `<button class="plate" data-yedik="${id}"><b>${esc(y.ad)}</b><span>${s ? "Son yediğiniz: " + once(s) : "Henüz kaydı yok"}${y.tag.some(t => t in SUZ) ? " · " + y.tag.filter(t => t in SUZ).map(t => SUZ[t]).join(", ") : ""}</span></button>`; }).join("")}</div>
+    ? `<div>${uclu.map(id => { const y = yemek(id), s = son(id); return `<button class="plate" data-yedik="${id}">${cizim(y.ad, y.tag)}<div><b>${esc(y.ad)}</b><span>${s ? "Son yediğiniz: " + once(s) : "Henüz kaydı yok"}${y.tag.some(t => t in SUZ) ? " · " + y.tag.filter(t => t in SUZ).map(t => SUZ[t]).join(", ") : ""}</span></div></button>`; }).join("")}</div>
        <p class="soft">Seçtiğinize dokunun.</p><button class="plain" data-a="baska">Başka seçenekler göster</button>`
     : `<button class="go" data-a="oner">Üç seçenek göster</button>`);
 }
@@ -191,16 +233,16 @@ function cizListe() {
   $("#p-liste").innerHTML = `<h1>Yemeklerimiz</h1>
     <form class="box" id="f-tek"><label for="ad">Yemek ekle</label><input type="text" id="ad" autocomplete="off" placeholder="Örneğin: Karnıyarık">${cipler(yeniTag, "yeni")}<button class="go">Ekle</button></form>
     ${L.length ? `<p class="soft">${L.length} yemek. Düzenlemek için adına dokunun.</p>` : ""}
-    <ul>${L.map(y => acik === y.id
+    <ul${L.length ? ' class="sheet"' : ""}>${L.map(y => acik === y.id
       ? `<li style="display:block"><form class="box" id="f-duz"><label for="duz">Yemeğin adı</label><input type="text" id="duz" value="${esc(y.ad)}">${cipler(new Set(y.tag), "duz")}<div class="row"><button class="go">Kaydet</button><button type="button" class="plain del" data-sil="${y.id}">Sil</button></div></form></li>`
-      : `<li><button class="nm" data-ac="${y.id}">${esc(y.ad)}${y.tag.length ? `<small>${etiket(y)}</small>` : ""}</button><button class="mini" data-yedik="${y.id}">Bu akşam bu</button></li>`).join("")}</ul>
+      : `<li>${cizim(y.ad, y.tag)}<button class="nm" data-ac="${y.id}">${esc(y.ad)}${y.tag.length ? `<small>${etiket(y)}</small>` : ""}</button><button class="mini" data-yedik="${y.id}">Bu akşam bu</button></li>`).join("")}</ul>
     <h2>Topluca ekle</h2><p class="soft">Her satıra bir yemek yazın. İsterseniz virgülle et, tavuk, balık, etsiz, hızlı ya da ayda bir ekleyin.</p>
     <form id="f-toplu"><label for="toplu">Yemek listesi</label><textarea id="toplu" placeholder="Menemen, hızlı, etsiz&#10;Izgara köfte, et&#10;Dışarıdan, ayda bir"></textarea><p></p><button class="plain">Hepsini ekle</button></form>`;
 }
 function cizGecmis() {
   const G = S.gecmis.slice().sort((a, b) => b.gun.localeCompare(a.gun));
   $("#p-gecmis").innerHTML = `<h1>Ne yedik</h1>` + (G.length
-    ? `<ul>${G.slice(0, 60).map(g => `<li><span class="nm">${esc(g.ad)}<small>${new Date(g.gun + "T12:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" })}</small></span><button class="mini del" data-gsil="${g.gun}" aria-label="${esc(g.ad)} kaydını sil">Sil</button></li>`).join("")}</ul>`
+    ? `<ul class="sheet">${G.slice(0, 60).map(g => `<li>${cizim(g.ad, (yemek(g.id) || {}).tag)}<span class="nm">${esc(g.ad)}<small>${new Date(g.gun + "T12:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" })}</small></span><button class="mini del" data-gsil="${g.gun}" aria-label="${esc(g.ad)} kaydını sil">Sil</button></li>`).join("")}</ul>`
     : `<p>Henüz kayıt yok. Akşam bir yemek seçince burada görünür.</p>`) + `
     <h2>Ayarlar</h2><label for="ara">Yediğimiz yemek kaç gün tekrar çıkmasın?</label>
     <select id="ara">${[3, 5, 7, 10, 14, 21].map(n => `<option value="${n}"${n === S.ara ? " selected" : ""}>${n} gün</option>`).join("")}</select>
