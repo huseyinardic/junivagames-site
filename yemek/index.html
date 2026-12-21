@@ -58,6 +58,7 @@ li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);
 li:last-child{border:0}li>svg{width:46px;height:46px;flex:none}
 li>.nm{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;padding:4px 0;font-weight:600}
 .nm small{display:block;color:var(--soft);font-size:14px;font-weight:400}
+.gunler .nm small{font-size:15px}.gunler svg.yok{opacity:.35}.tarih{color:var(--isik);font-weight:600;margin:-22px 118px 22px 0}.gunler button,.elle button{display:flex;align-items:center;gap:10px;width:100%;text-align:left}.gunler button>svg,.elle button>svg{width:46px;height:46px;flex:none}.gunler b,.elle b{display:block;font-weight:600}.gunler small,.elle small{display:block;color:var(--soft);font-size:14px}
 .mini{font-size:15px;font-weight:600;color:var(--rim);padding:0 6px;white-space:nowrap}
 .del,.box .del{color:var(--go)}
 input[type=text],textarea,select{width:100%;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:11px 13px}
@@ -68,7 +69,7 @@ label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
 .row{display:flex;gap:10px}.row>*{flex:1}
 nav{position:fixed;z-index:5;inset:auto 0 0;background:#fff;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 18px #0c1e3d40}
 nav div{max-width:520px;margin:0 auto;display:flex}
-nav button{flex:1;min-height:66px;font-size:15px;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button{flex:1 1 auto;padding:0 3px;min-height:66px;font-size:14.500px;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 nav svg{width:25px;height:25px}
 nav button[aria-current=page]{color:var(--go)}
 #toast{position:fixed;z-index:6;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));max-width:488px;margin:0 auto;background:#0a1a36;color:#fff;border-radius:16px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:8px;min-height:52px;box-shadow:0 4px 18px #0006}
@@ -105,6 +106,7 @@ nav button[aria-current=page]{color:var(--go)}
 <symbol id="y-borek" viewBox="0 0 100 100"><use href="#tabak"/><g transform="translate(37 43) rotate(-10)"><rect x="-13" y="-11" width="26" height="24" rx="4" fill="#a8641f"/><rect x="-13" y="-13" width="26" height="22" rx="4" fill="#eab255"/><path d="M-12 5h24" stroke="#fff0c9" stroke-width="3"/><path d="M-9-7c5-3 11 2 17-1M-9 0c5-3 11 2 17-1" fill="none" stroke="#c9822f" stroke-width="2" stroke-linecap="round"/><g fill="#4a3422"><circle cx="-4" cy="-4" r="1.200"/><circle cx="4" cy="-3" r="1.200"/><circle cx="1" cy="2" r="1.200"/></g></g><g transform="translate(65 45) rotate(8)"><rect x="-13" y="-11" width="26" height="24" rx="4" fill="#a8641f"/><rect x="-13" y="-13" width="26" height="22" rx="4" fill="#eab255"/><path d="M-12 5h24" stroke="#fff0c9" stroke-width="3"/><path d="M-9-7c5-3 11 2 17-1M-9 0c5-3 11 2 17-1" fill="none" stroke="#c9822f" stroke-width="2" stroke-linecap="round"/><g fill="#4a3422"><circle cx="-4" cy="-4" r="1.200"/><circle cx="4" cy="-3" r="1.200"/><circle cx="1" cy="2" r="1.200"/></g></g><g transform="translate(50 66) rotate(-3)"><rect x="-13" y="-11" width="26" height="24" rx="4" fill="#a8641f"/><rect x="-13" y="-13" width="26" height="22" rx="4" fill="#eab255"/><path d="M-12 5h24" stroke="#fff0c9" stroke-width="3"/><path d="M-9-7c5-3 11 2 17-1M-9 0c5-3 11 2 17-1" fill="none" stroke="#c9822f" stroke-width="2" stroke-linecap="round"/><g fill="#4a3422"><circle cx="-4" cy="-4" r="1.200"/><circle cx="4" cy="-3" r="1.200"/><circle cx="1" cy="2" r="1.200"/></g></g></symbol>
 <symbol id="i-hizli" viewBox="0 0 24 24"><path d="M14 1L4 14h6l-1 9 11-14h-7z" fill="#ffc53d" stroke="#8a5a00" stroke-width="1.200" stroke-linejoin="round"/></symbol>
 <symbol id="i-aksam" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 10 4a7 7 0 0 0 10 10.500z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/></symbol>
+<symbol id="i-yarin" viewBox="0 0 24 24"><path d="M3 19h18M7 19a5 5 0 0 1 10 0M12 4v5M9.500 6.500L12 4l2.500 2.500M4.500 11.500l1.800 1.500M19.500 11.500L17.700 13" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-liste" viewBox="0 0 24 24"><path d="M7 3v5c0 4 5 4 5 0V3M9.500 3v18M18 21V3c-3 1.500-4 6-3 10h3" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-gecmis" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 3v5M16 3v5M8 13.500l3 3 5-5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="lamba" viewBox="0 0 120 130"><path d="M60 0v62" stroke="#0a1a36" stroke-width="3"/><path d="M52 60h16v9H52z" fill="#a82d1a"/><path d="M14 108c2-26 20-41 46-41s44 15 46 41z" fill="#c93a24"/><path d="M26 101c3-15 12-24 25-27" fill="none" stroke="#f07a5c" stroke-width="5" stroke-linecap="round"/><path d="M12 107h96v6H12z" fill="#a82d1a"/><path d="M46 113h28c0 18-28 18-28 0z" fill="#fff3c4"/></symbol>
@@ -112,12 +114,14 @@ nav button[aria-current=page]{color:var(--go)}
 <main>
 <div class="isik" aria-hidden="true"></div><svg class="lamba" aria-hidden="true"><use href="#lamba"/></svg>
 <section id="p-aksam"></section>
+<section id="p-yarin" hidden></section>
 <section id="p-liste" hidden></section>
 <section id="p-gecmis" hidden></section>
 </main>
 <div id="toast" role="status" hidden></div>
 <nav aria-label="Sayfalar"><div>
 <button data-p="aksam" aria-current="page"><svg aria-hidden="true"><use href="#i-aksam"/></svg>Bu akşam</button>
+<button data-p="yarin"><svg aria-hidden="true"><use href="#i-yarin"/></svg>Yarın</button>
 <button data-p="liste"><svg aria-hidden="true"><use href="#i-liste"/></svg>Yemeklerimiz</button>
 <button data-p="gecmis"><svg aria-hidden="true"><use href="#i-gecmis"/></svg>Ne yedik</button>
 </div></nav>
@@ -154,7 +158,7 @@ try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch
 // Eski "dışarıdan" etiketi kalktı: o yemekler artık ayda bir önerilir
 const goc = l => l.forEach(y => y.tag = [...new Set(y.tag.map(t => t === "disari" ? "aylik" : t))].filter(t => t in TAGS));
 goc(S.yemek);
-let suz = new Set(), uclu = [], gorulen = new Set(), acik = null, yeniTag = new Set(), dahaFazla = null, zaman = 0;
+let suz = new Set(), secenek = {}, gorulen = {}, sayfa = "aksam", ileri = 1, elle = false, uzun = false, acik = null, yeniTag = new Set(), dahaFazla = null, zaman = 0;
 
 const $ = s => document.querySelector(s);
 const esc = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -164,8 +168,15 @@ const gunStr = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "
 const bugun = () => gunStr(new Date(Date.now() - 4 * 36e5));
 const fark = g => Math.round((new Date(bugun() + "T12:00") - new Date(g + "T12:00")) / 864e5);
 const once = g => { const n = fark(g); return n <= 0 ? "bugün" : n === 1 ? "dün" : `${n} gün önce`; };
+const ekle = n => { const d = new Date(bugun() + "T12:00"); d.setDate(d.getDate() + n); return gunStr(d); };
+const uzak = (a, b) => Math.abs(Math.round((new Date(a + "T12:00") - new Date(b + "T12:00")) / 864e5));
+const bicim = (g, o) => new Date(g + "T12:00").toLocaleDateString("tr-TR", o);
+const tarih = g => bicim(g, { day: "numeric", month: "long", weekday: "long" });
+const gunAd = g => { const n = -fark(g); return n === 0 ? "Bu akşam" : n === 1 ? "Yarın" : n < 7 ? bicim(g, { weekday: "long" }) : bicim(g, { day: "numeric", month: "long" }); };
+// Ekranda hangi günün yemeği seçiliyor
+const hedef = () => sayfa === "yarin" ? ekle(ileri) : bugun();
 const yemek = id => S.yemek.find(y => y.id === id);
-const son = id => S.gecmis.filter(g => g.id === id).map(g => g.gun).sort().pop();
+const son = id => S.gecmis.filter(g => g.id === id && g.gun <= bugun()).map(g => g.gun).sort().pop();
 const uyar = y => { const t = [...suz].filter(k => k in TUR); return (!t.length || t.some(k => y.tag.includes(k))) && (!suz.has("hizli") || y.tag.includes("hizli")); };
 const kaydet = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("Kaydedilemedi: tarayıcı veri saklamaya izin vermiyor."); } };
 const etiket = y => y.tag.map(t => TAGS[t]).join(", ");
@@ -182,10 +193,12 @@ function degistir(mesaj, f) {
   toast(mesaj, () => { S = JSON.parse(eski); kaydet(); ciz(); });
 }
 
-function sec3(yenile) {
+function sec3(gun, yenile) {
   const uygun = S.yemek.filter(uyar);
-  if (!yenile) gorulen.clear();
-  const puan = y => { const s = son(y.id); return s ? fark(s) : 60; };
+  if (!yenile || !gorulen[gun]) gorulen[gun] = new Set();
+  const gor = gorulen[gun];
+  // O güne en yakın kayıt: hem yenmiş hem ileriye seçilmiş olanlar sayılır
+  const puan = y => Math.min(60, ...S.gecmis.filter(g => g.id === y.id && g.gun !== gun).map(g => uzak(g.gun, gun)));
   const cek = (liste, n) => { // uzun süredir yenmeyenin şansı biraz daha yüksek
     const out = []; liste = liste.slice();
     while (out.length < n && liste.length) {
@@ -195,18 +208,18 @@ function sec3(yenile) {
     } return out;
   };
   // "Ayda bir" olan: 30 gün içinde ne yenmiş ne de başka bir akşam önerilmiş olmalı
-  const vakti = y => y.tag.includes("aylik") ? puan(y) >= 30 && (!y.goster || fark(y.goster) <= 0 || fark(y.goster) >= 30) : puan(y) >= (y.tag.includes("sik") ? Math.min(5, S.ara) : S.ara);
+  const vakti = y => y.tag.includes("aylik") ? puan(y) >= 30 && (!y.goster || y.goster === gun || uzak(y.goster, gun) >= 30) : puan(y) >= (y.tag.includes("sik") ? Math.min(5, S.ara) : S.ara);
   const taze = uygun.filter(vakti);
-  if (taze.every(y => gorulen.has(y.id))) gorulen.clear();
-  let r = cek(taze.filter(y => !gorulen.has(y.id)), 3);
+  if (taze.every(y => gor.has(y.id))) gor.clear();
+  let r = cek(taze.filter(y => !gor.has(y.id)), 3);
   if (r.length < 3) r = r.concat(cek(taze.filter(y => !r.includes(y)), 3 - r.length));
   if (r.length < 3) r = r.concat(uygun.filter(y => !r.includes(y) && !y.tag.includes("aylik")).sort((a, b) => puan(b) - puan(a)).slice(0, 3 - r.length));
-  r.forEach(y => gorulen.add(y.id)); uclu = r.map(y => y.id);
-  if (r.some(y => y.tag.includes("aylik"))) { r.forEach(y => { if (y.tag.includes("aylik")) y.goster = bugun(); }); kaydet(); }
+  r.forEach(y => gor.add(y.id)); secenek[gun] = r.map(y => y.id);
+  if (r.some(y => y.tag.includes("aylik"))) { r.forEach(y => { if (y.tag.includes("aylik")) y.goster = gun; }); kaydet(); }
 }
-function yedik(id) {
-  degistir(`Bu akşam: ${yemek(id).ad}`, () => {
-    S.gecmis = S.gecmis.filter(g => g.gun !== bugun()); S.gecmis.push({ id, ad: yemek(id).ad, gun: bugun() }); uclu = [];
+function yedik(id, gun) {
+  degistir(`${gunAd(gun)}: ${yemek(id).ad}`, () => {
+    S.gecmis = S.gecmis.filter(g => g.gun !== gun); S.gecmis.push({ id, ad: yemek(id).ad, gun }); secenek = {}; elle = false;
   });
 }
 // Adından belli olanları kendisi işaretler
@@ -250,20 +263,29 @@ function hazirYukle() {
 const cipler = (secili, isim) => `<div class="chips">${Object.entries(SUZ).map(([k, v]) => `<button type="button" class="chip" data-${isim}="${k}" aria-pressed="${secili.has(k)}">${k in TUR ? resim("y-" + k) : resim("i-hizli", "kucuk")}${v}</button>`).join("")}</div>`;
 const siklik = (secili, isim) => `<p class="etk">Ne sıklıkta çıksın?</p><div class="chips" data-sg>${[["sik", "Sık"], ["", "Normal"], ["aylik", "Ayda bir"]].map(([k, v]) => `<button type="button" class="chip yalin" data-${isim}s="${k}" aria-pressed="${k ? secili.has(k) : !secili.has("sik") && !secili.has("aylik")}">${v}</button>`).join("")}</div>`;
 
-function cizAksam() {
-  const p = $("#p-aksam"), b = S.gecmis.find(g => g.gun === bugun());
-  if (!S.yemek.length) {
-    p.innerHTML = `<h1>Bu akşam ne yiyelim?</h1><div class="bos">${["corba", "etsiz", "pilav"].map(k => resim("y-" + k)).join("")}</div><p>Önce evde yaptığınız yemekleri ekleyin, sonra her akşam buradan üç seçenek çıksın.</p>
+const bilgi = (y, gun) => {
+  const p = S.gecmis.filter(g => g.id === y.id && g.gun >= bugun() && g.gun !== gun).map(g => g.gun).sort()[0], s = son(y.id);
+  return p ? `${gunAd(p)} için seçili` : s ? "Son yediğiniz: " + once(s) : "Henüz kaydı yok";
+};
+function cizGun(p, gun) {
+  const b = S.gecmis.find(g => g.gun === gun), ad = gunAd(gun), aksam = p.id === "p-aksam", U = secenek[gun] || [];
+  const bas = t => `<h1>${ad} ${t}</h1>` + (aksam ? "" : `<p class="tarih">${tarih(gun)}</p>`);
+  if (!S.yemek.length && !b) {
+    p.innerHTML = `${bas("ne yiyelim?")}<div class="bos">${["corba", "etsiz", "pilav"].map(k => resim("y-" + k)).join("")}</div><p>Önce evde yaptığınız yemekleri ekleyin, sonra her akşam buradan üç seçenek çıksın.</p>
       <button class="go" data-git="liste">Yemekleri ekle</button><p></p><button class="plain" data-a="ornek">Hazır listeyi yükle</button>`; return;
   }
-  if (b) {
-    p.innerHTML = `<h1>Bu akşam belli oldu</h1><div class="done">${cizim(b.ad, (yemek(b.id) || {}).tag)}<b>${esc(b.ad)}</b><span>Afiyet olsun</span></div><button class="plain" data-a="vazgec">Vazgeçtik, yeniden seçelim</button>`; return;
-  }
-  p.innerHTML = `<h1>Bu akşam ne yiyelim?</h1>${cipler(suz, "suz")}` + (uclu.length
-    ? `<div>${uclu.map(id => { const y = yemek(id), s = son(id); return `<button class="plate" data-yedik="${id}">${cizim(y.ad, y.tag)}<div><b>${esc(y.ad)}</b><span>${s ? "Son yediğiniz: " + once(s) : "Henüz kaydı yok"}${y.tag.some(t => t in SUZ) ? " · " + y.tag.filter(t => t in SUZ).map(t => SUZ[t]).join(", ") : ""}</span></div></button>`; }).join("")}</div>
+  let h;
+  if (b) h = `${bas("belli oldu")}<div class="done">${cizim(b.ad, (yemek(b.id) || {}).tag)}<b>${esc(b.ad)}</b>${aksam ? "<span>Afiyet olsun</span>" : ""}</div><button class="plain" data-a="vazgec">Vazgeçtik, yeniden seçelim</button>`;
+  else if (elle && !aksam) h = `${bas("ne yiyelim?")}${cipler(suz, "suz")}<ul class="sheet elle">${S.yemek.filter(uyar).sort((x, y) => x.ad.localeCompare(y.ad, "tr")).map(y => `<li><button data-yedik="${y.id}">${cizim(y.ad, y.tag)}<span><b>${esc(y.ad)}</b><small>${bilgi(y, gun)}</small></span></button></li>`).join("")}</ul><button class="plain" data-a="elle">Üç seçeneğe dön</button>`;
+  else h = `${bas("ne yiyelim?")}${cipler(suz, "suz")}` + (U.length
+    ? `<div>${U.map(id => { const y = yemek(id); return `<button class="plate" data-yedik="${id}">${cizim(y.ad, y.tag)}<div><b>${esc(y.ad)}</b><span>${bilgi(y, gun)}${y.tag.some(t => t in SUZ) ? " · " + y.tag.filter(t => t in SUZ).map(t => SUZ[t]).join(", ") : ""}</span></div></button>`; }).join("")}</div>
        <p class="soft">Seçtiğinize dokunun.</p><button class="plain" data-a="baska">Başka seçenekler göster</button>`
-    : `<button class="go" data-a="oner">Üç seçenek göster</button>`);
+    : `<button class="go" data-a="oner">Üç seçenek göster</button>`) + (aksam ? "" : `<p></p><button class="plain" data-a="elle">Listeden kendimiz seçelim</button>`);
+  if (!aksam) h += `<h2>Diğer günler</h2><ul class="sheet gunler">${Array.from({ length: uzun ? 14 : 7 }, (_, i) => i + 1).filter(n => n !== ileri).map(n => { const g = ekle(n), k = S.gecmis.find(x => x.gun === g);
+    return `<li><button data-ileri="${n}">${k ? cizim(k.ad, (yemek(k.id) || {}).tag) : resim("y-genel", "yok")}<span><b>${k ? esc(k.ad) : "Seçilmedi"}</b><small>${n === 1 ? "Yarın" : tarih(g)}</small></span></button></li>`; }).join("")}</ul>${uzun ? "" : `<button class="plain" data-a="uzun">Sonraki haftayı da göster</button>`}`;
+  p.innerHTML = h;
 }
+function cizAksam() { cizGun($("#p-aksam"), bugun()); cizGun($("#p-yarin"), ekle(ileri)); }
 function cizListe() {
   const L = S.yemek.slice().sort((a, b) => a.ad.localeCompare(b.ad, "tr"));
   $("#p-liste").innerHTML = `<h1>Yemeklerimiz</h1>
@@ -277,17 +299,18 @@ function cizListe() {
     <h2>Hazır liste</h2><p class="soft">Yemekleri ilk günkü listeye döndürür, sizin ekledikleriniz silinir. Ne yediğinizin kaydı kalır.</p><button class="plain" data-a="ornek">Hazır listeye dön</button>`;
 }
 function cizGecmis() {
-  const G = S.gecmis.slice().sort((a, b) => b.gun.localeCompare(a.gun));
+  const G = S.gecmis.filter(g => g.gun <= bugun()).sort((a, b) => b.gun.localeCompare(a.gun));
   $("#p-gecmis").innerHTML = `<h1>Ne yedik</h1>` + (G.length
-    ? `<ul class="sheet">${G.slice(0, 60).map(g => `<li>${cizim(g.ad, (yemek(g.id) || {}).tag)}<span class="nm">${esc(g.ad)}<small>${new Date(g.gun + "T12:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" })}</small></span><button class="mini del" data-gsil="${g.gun}" aria-label="${esc(g.ad)} kaydını sil">Sil</button></li>`).join("")}</ul>`
+    ? `<ul class="sheet">${G.slice(0, 60).map(g => `<li>${cizim(g.ad, (yemek(g.id) || {}).tag)}<span class="nm">${esc(g.ad)}<small>${tarih(g.gun)}</small></span><button class="mini del" data-gsil="${g.gun}" aria-label="${esc(g.ad)} kaydını sil">Sil</button></li>`).join("")}</ul>`
     : `<p>Henüz kayıt yok. Akşam bir yemek seçince burada görünür.</p>`) + `
     <h2>Ayarlar</h2><label for="ara">Yediğimiz yemek kaç gün tekrar çıkmasın?</label><p class="soft">Sık işaretli yemekler 5 gün, ayda bir olanlar 30 gün bekler.</p>
     <select id="ara">${[3, 5, 7, 10, 14, 21].map(n => `<option value="${n}"${n === S.ara ? " selected" : ""}>${n} gün</option>`).join("")}</select>
     <h2>Yedek</h2><p class="soft">Liste yalnızca bu telefonda durur. Arada bir yedeğini alın.</p>
     <div class="row"><button class="plain" data-a="yedek">Yedek al</button><button class="plain" data-a="yukle">Yedekten yükle</button></div><input type="file" id="dosya" accept=".json,application/json" hidden>`;
 }
-function ciz() { uclu = uclu.filter(yemek); cizAksam(); cizListe(); cizGecmis(); }
+function ciz() { for (const g in secenek) secenek[g] = secenek[g].filter(yemek); cizAksam(); cizListe(); cizGecmis(); }
 function git(p) {
+  sayfa = p; if (p === "yarin") { ileri = 1; elle = uzun = false; cizAksam(); }
   document.querySelectorAll("main>section").forEach(s => s.hidden = s.id !== "p-" + p);
   document.querySelectorAll("nav button").forEach(b => b.dataset.p === p ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   scrollTo(0, 0);
@@ -297,20 +320,23 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if (d.p) return git(d.p);
   if (d.git) return git(d.git);
-  if (d.suz) { suz.has(d.suz) ? suz.delete(d.suz) : suz.add(d.suz); if (uclu.length) sec3(); cizAksam(); if (suz.size && !S.yemek.some(uyar)) toast("Bu süzgeçlere uyan yemek yok."); return; }
+  if (d.suz) { suz.has(d.suz) ? suz.delete(d.suz) : suz.add(d.suz); const g = hedef(), v = (secenek[g] || []).length; secenek = {}; if (v) sec3(g); cizAksam(); if (suz.size && !S.yemek.some(uyar)) toast("Bu süzgeçlere uyan yemek yok."); return; }
   if (d.yeni) { yeniTag.has(d.yeni) ? yeniTag.delete(d.yeni) : yeniTag.add(d.yeni); b.setAttribute("aria-pressed", yeniTag.has(d.yeni)); return; }
   if ("yenis" in d || "duzs" in d) {
     b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
     if ("yenis" in d) { yeniTag.delete("sik"); yeniTag.delete("aylik"); if (d.yenis) yeniTag.add(d.yenis); } return;
   }
   if (d.duz) { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); return; }
-  if (d.yedik) { yedik(d.yedik); return git("aksam"); }
+  if (d.yedik) { yedik(d.yedik, hedef()); return sayfa === "yarin" ? scrollTo(0, 0) : git("aksam"); }
+  if (d.ileri) { ileri = +d.ileri; elle = false; cizAksam(); return scrollTo(0, 0); }
+  if (d.a === "elle") { elle = !elle; cizAksam(); return scrollTo(0, 0); }
+  if (d.a === "uzun") { uzun = true; return cizAksam(); }
   if (d.ac) { acik = d.ac; cizListe(); return $("#duz").focus(); }
   if (d.sil) { const y = yemek(d.sil); acik = null; return degistir(`${y.ad} silindi`, () => S.yemek = S.yemek.filter(x => x !== y)); }
   if (d.gsil) return degistir("Kayıt silindi", () => S.gecmis = S.gecmis.filter(g => g.gun !== d.gsil));
   if (d.a === "ornek") return degistir("Hazır liste yüklendi", hazirYukle);
-  if (d.a === "oner" || d.a === "baska") { sec3(d.a === "baska"); cizAksam(); if (!uclu.length) toast("Bu süzgeçlere uyan yemek yok."); return; }
-  if (d.a === "vazgec") return degistir("Bu akşamki seçim kaldırıldı", () => S.gecmis = S.gecmis.filter(g => g.gun !== bugun()));
+  if (d.a === "oner" || d.a === "baska") { sec3(hedef(), d.a === "baska"); cizAksam(); if (!secenek[hedef()].length) toast("Bu süzgeçlere uyan yemek yok."); return; }
+  if (d.a === "vazgec") { const h = hedef(); return degistir(`${gunAd(h)} için seçim kaldırıldı`, () => S.gecmis = S.gecmis.filter(g => g.gun !== h)); }
   if (d.a === "yukle") return $("#dosya").click();
   if (d.a === "yedek") {
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: "application/json" }));
@@ -335,7 +361,7 @@ document.addEventListener("submit", e => {
   }
 });
 document.addEventListener("change", async e => {
-  if (e.target.id === "ara") { S.ara = +e.target.value; uclu = []; kaydet(); cizAksam(); toast("Kaydedildi"); }
+  if (e.target.id === "ara") { S.ara = +e.target.value; secenek = {}; kaydet(); cizAksam(); toast("Kaydedildi"); }
   if (e.target.id === "dosya" && e.target.files[0]) {
     try {
       const v = JSON.parse(await e.target.files[0].text());
@@ -348,7 +374,7 @@ document.addEventListener("change", async e => {
 });
 if (!S.hazir && S.yemek.every(y => ESKI.includes(kucuk(y.ad)))) { hazirYukle(); kaydet(); }
 let acilis = bugun();
-document.addEventListener("visibilitychange", () => { if (!document.hidden && bugun() !== acilis) { acilis = bugun(); uclu = []; ciz(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && bugun() !== acilis) { acilis = bugun(); secenek = {}; ileri = 1; elle = false; ciz(); } });
 ciz();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
